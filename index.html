@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hememelig — Homemade pasta in Brooklyn</title>
+  <meta name="description" content="Hand-rolled pasta from a small Brooklyn kitchen. Book a tasting, class, or fresh-pasta pickup." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">🌾</span>
+      <span class="brand-name">Hememelig</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#about">Our kitchen</a>
+      <a href="#services">What we offer</a>
+      <a href="#book">Book</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Brooklyn · since 2021</p>
+        <h1>Hand-rolled pasta,<br/>made for your table.</h1>
+        <p class="lede">
+          A two-person kitchen in Greenpoint, turning out tagliatelle, agnolotti
+          and cavatelli the slow way. Come learn, come taste, or take a tray home.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#book">Book a table</a>
+          <a class="btn btn-ghost" href="#services">See what we do</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="This week">
+        <p class="hero-card-label">This week's pasta</p>
+        <ul class="weekly-list">
+          <li><strong>Mon–Wed</strong><span>Pici with pork sugo</span></li>
+          <li><strong>Thu</strong><span>Spinach & ricotta agnolotti</span></li>
+          <li><strong>Fri–Sat</strong><span>Cacio e pepe tasting</span></li>
+          <li><strong>Sun</strong><span>Closed — we're resting</span></li>
+        </ul>
+      </aside>
+    </section>
+
+    <section id="about" class="about">
+      <h2>A small kitchen, slow hands.</h2>
+      <p>
+        Hememelig is Aria and Sam — two cooks who quit our restaurant jobs to
+        roll pasta the way our grandmothers did. We make everything by hand,
+        in small batches, with semolina from a single mill in upstate New York
+        and eggs from a farm in the Hudson Valley. Nothing freezes. Nothing waits.
+      </p>
+    </section>
+
+    <section id="services" class="services">
+      <h2>Three ways to taste</h2>
+      <div class="service-grid">
+        <article class="service" data-service="tasting">
+          <h3>Tasting at the counter</h3>
+          <p class="service-meta">90 min · up to 4 people · $65pp</p>
+          <p>Five courses, paired pours, and the story behind each shape. Wednesdays through Saturdays.</p>
+          <button class="btn btn-primary" type="button" data-book="tasting">Book a tasting</button>
+        </article>
+        <article class="service" data-service="class">
+          <h3>Pasta class</h3>
+          <p class="service-meta">2.5 hrs · up to 6 people · $120pp</p>
+          <p>Roll, shape, and cook three pastas with us. Take home what you make, plus a starter dough.</p>
+          <button class="btn btn-primary" type="button" data-book="class">Book a class</button>
+        </article>
+        <article class="service" data-service="pickup">
+          <h3>Fresh pasta pickup</h3>
+          <p class="service-meta">15 min slot · serves 2 · $24/tray</p>
+          <p>Reserve a tray of the week's pasta and a jar of sauce. Pick it up between Thursday and Saturday.</p>
+          <button class="btn btn-primary" type="button" data-book="pickup">Reserve a pickup</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="book" class="booking">
+      <div class="booking-intro">
+        <h2>Book your visit</h2>
+        <p>We hold three slots a day. Once they're gone, they're gone — we'd rather cook well than cook a lot.</p>
+      </div>
+
+      <form id="booking-form" class="booking-form" novalidate>
+        <fieldset class="field-group">
+          <legend>What would you like?</legend>
+          <div class="chip-row" role="radiogroup" aria-label="Service">
+            <label class="chip">
+              <input type="radio" name="service" value="tasting" required />
+              <span>Tasting · $65pp</span>
+            </label>
+            <label class="chip">
+              <input type="radio" name="service" value="class" />
+              <span>Class · $120pp</span>
+            </label>
+            <label class="chip">
+              <input type="radio" name="service" value="pickup" />
+              <span>Pickup · $24</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Date</span>
+            <input type="date" name="date" required />
+          </label>
+          <label class="field">
+            <span>Party size</span>
+            <input type="number" name="party" min="1" max="6" value="2" required />
+          </label>
+        </div>
+
+        <fieldset class="field-group">
+          <legend>Time</legend>
+          <div id="slot-row" class="chip-row" role="radiogroup" aria-label="Time slot">
+            <p class="slot-hint">Pick a date first.</p>
+          </div>
+        </fieldset>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Your name</span>
+            <input type="text" name="name" autocomplete="name" required />
+          </label>
+          <label class="field">
+            <span>Email</span>
+            <input type="email" name="email" autocomplete="email" required />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Phone (in case we run late)</span>
+          <input type="tel" name="phone" autocomplete="tel" required />
+        </label>
+
+        <label class="field">
+          <span>Anything we should know? <em>(allergies, occasion, etc.)</em></span>
+          <textarea name="notes" rows="3"></textarea>
+        </label>
+
+        <div class="form-footer">
+          <p class="form-error" id="form-error" role="alert"></p>
+          <button class="btn btn-primary btn-large" type="submit">Confirm booking</button>
+        </div>
+      </form>
+
+      <aside class="bookings-list" aria-label="Your bookings">
+        <h3>Your bookings</h3>
+        <ul id="my-bookings"></ul>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <strong>Hememelig</strong>
+      <p>117 Manhattan Ave · Greenpoint, Brooklyn</p>
+      <p>hello@hememelig.test · (718) 555-0117</p>
+    </div>
+    <div>
+      <p>Wed–Sat · 12pm–9pm</p>
+      <p>Closed Sun–Tue (we're prepping)</p>
+    </div>
+  </footer>
+
+  <dialog id="confirm-dialog" class="confirm-dialog">
+    <div class="confirm-body">
+      <h3>You're on the list 🍝</h3>
+      <p id="confirm-summary"></p>
+      <p class="confirm-note">We'll send a confirmation to your email. Reply there to change anything.</p>
+      <button class="btn btn-primary" type="button" id="confirm-close">Lovely, thanks</button>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
